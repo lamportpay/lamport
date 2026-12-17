@@ -10,10 +10,23 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireAdminSession as requireAdmin } from "@/lib/admin-guard";
 import { currentMode } from "@/lib/app-mode.server";
-import { pexxEnabled, pexxPayoutCurrencies, pexxSetupReport } from "@/lib/pexx/config.server";
+import {
+  pexxEnabled,
+  pexxPayoutCurrencies,
+  pexxSetupReport,
+  pexxTestModeOn,
+} from "@/lib/pexx/config.server";
 import { routingTable } from "@/lib/pexx/routing-table";
 
 const PAYOUT_LIMIT = 100;
+
+/** Whether the admin menu shows "PEXX (sandbox)": TEST mode with PEXX switched on. */
+export const getPexxAdminNav = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    await requireAdmin(context);
+    return { show: pexxTestModeOn(currentMode().mode) };
+  });
 
 export const getPexxAdminOverview = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])

@@ -7,6 +7,7 @@ import {
   PEXX_SANDBOX_URL,
   pexxPayoutCurrencies,
   pexxSetupReport,
+  pexxTestModeOn,
 } from "@/lib/pexx/config.server";
 import { pexxFundingFor } from "@/lib/pexx/funding.server";
 import {
@@ -70,6 +71,16 @@ describe("PEXX configuration", () => {
     );
     expect(report).not.toContain("whsec_secret");
     expect(report).not.toContain(ready.PEXX_PRIVATE_KEY);
+  });
+});
+
+describe("admin menu item", () => {
+  it("shows only in TEST mode with PEXX switched on", () => {
+    expect(pexxTestModeOn("test", { PEXX_ENABLED: "1" })).toBe(true);
+    expect(pexxTestModeOn("test", {})).toBe(false);
+    expect(pexxTestModeOn("test", { PEXX_ENABLED: "0" })).toBe(false);
+    expect(pexxTestModeOn("live", { PEXX_ENABLED: "1" })).toBe(false);
+    expect(pexxTestModeOn("live", {})).toBe(false);
   });
 });
 

@@ -5,7 +5,8 @@
  * or footer, so admin reads as its own product.
  */
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import {
   Activity,
   FlaskConical,
@@ -50,6 +51,7 @@ import { Input } from "@/components/ui/input";
 import type { AlertSummary } from "@/lib/ops/admin-alerts";
 import { useModeStatus } from "@/lib/use-mode-status";
 
+import { getPexxAdminNav } from "@/lib/admin-pexx.functions";
 import { AlertCountBadge, useAlertSummary, useNewAlertToasts } from "./AdminAlerts";
 
 type NavItem = { to: string; label: string; icon: LucideIcon };
@@ -106,13 +108,37 @@ function Brand() {
   );
 }
 
-function SidebarNav({ onNavigate, alerts }: { onNavigate?: () => void; alerts?: AlertSummary }) {
+const PEXX_NAV_PATH = "/admin/pexx";
+
+/** Shows "PEXX (sandbox)" only on a TEST deployment with PEXX switched on; hidden until known. */
+function usePexxNavVisible(): boolean {
+  const fetchNav = useServerFn(getPexxAdminNav);
+  const query = useQuery({
+    queryKey: ["admin", "pexx", "nav"],
+    queryFn: () => fetchNav(),
+    staleTime: 5 * 60_000,
+    retry: false,
+  });
+  return query.data?.show === true;
+}
+
+function SidebarNav({
+  onNavigate,
+  alerts,
+  showPexx,
+}: {
+  onNavigate?: () => void;
+  alerts?: AlertSummary;
+  showPexx: boolean;
+}) {
   const [search, setSearch] = useState("");
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const groups = ADMIN_NAV.map((group) => ({
     ...group,
-    items: group.items.filter((item) =>
-      `${group.section} ${item.label}`.toLowerCase().includes(search.trim().toLowerCase()),
+    items: group.items.filter(
+      (item) =>
+        (showPexx || item.to !== PEXX_NAV_PATH) &&
+        `${group.section} ${item.label}`.toLowerCase().includes(search.trim().toLowerCase()),
     ),
   })).filter((group) => group.items.length);
   return (
@@ -187,6 +213,7 @@ export function AdminShell({ email, children }: { email: string | null; children
   const { status, indicator } = useModeStatus();
   const alerts = useAlertSummary().data;
   useNewAlertToasts(alerts);
+  const showPexx = usePexxNavVisible();
 
   return (
     <div className="min-h-screen bg-muted/40 text-foreground">
@@ -196,7 +223,7 @@ export function AdminShell({ email, children }: { email: string | null; children
           <Brand />
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-5">
-          <SidebarNav alerts={alerts} />
+          <SidebarNav alerts={alerts} showPexx={showPexx} />
         </div>
         <div className="border-t border-border/60 p-3 text-xs text-muted-foreground">
           <Button
@@ -220,7 +247,7 @@ export function AdminShell({ email, children }: { email: string | null; children
             <Brand />
           </div>
           <div className="px-3 py-5">
-            <SidebarNav onNavigate={() => setOpen(false)} alerts={alerts} />
+            <SidebarNav onNavigate={() => setOpen(false)} alerts={alerts} showPexx={showPexx} />
           </div>
         </SheetContent>
       </Sheet>

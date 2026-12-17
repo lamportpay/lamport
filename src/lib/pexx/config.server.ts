@@ -38,6 +38,14 @@ export function pexxEnabled(env: Env = process.env): boolean {
   return env["PEXX_ENABLED"]?.trim() === "1";
 }
 
+/**
+ * True only where the PEXX sandbox can run: TEST mode with PEXX_ENABLED=1. The admin menu
+ * shows "PEXX (sandbox)" only then, so a LIVE deployment's admin looks the same as before.
+ */
+export function pexxTestModeOn(mode: "test" | "live", env: Env = process.env): boolean {
+  return mode === "test" && pexxEnabled(env);
+}
+
 /** Payout currencies routed to PEXX: PEXX_PAYOUT_CURRENCIES (comma separated) ∩ supported. */
 export function pexxPayoutCurrencies(env: Env = process.env): string[] {
   const raw = env["PEXX_PAYOUT_CURRENCIES"]?.trim();
