@@ -410,6 +410,13 @@ the earlier sandbox runs and 770 unit tests stand).
 **Before inviting users:** the real-money test; CSP enforced; lawyer review of `/terms` and
 `/privacy`; early-access fee waiver cap or confirmation; Stables' production country list.
 
+**PEXX payouts, TEST MODE only (17 Dec 2026, `feat/pexx-payouts-test`):** sandbox adapter,
+webhook, encrypted sender details, per-country routing (PEXX for its currencies, Stables for the
+rest), test page `/pexx-test` and Admin → PEXX (sandbox). Off by default; LIVE MODE locked; `/pay`
+unchanged. Waiting on: owner approval to apply `20261217100000_pexx_payouts.sql`, PEXX sandbox keys
+on Preview, and the owner's funding decision (how customer USDC reaches the PEXX balance). Setup:
+`docs/integrations/pexx-payouts.md`.
+
 **After LIVE:** paying in SOL through Jupiter (needs the ExactOut fix), USDT, Hyperliquid route,
 notifications, compliance operations, advanced admin, more payout providers, external audit.
 

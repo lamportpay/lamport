@@ -8,6 +8,7 @@ import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
   Activity,
+  FlaskConical,
   BarChart3,
   BellRing,
   Coins,
@@ -61,6 +62,7 @@ const ADMIN_NAV: { section: string; items: NavItem[] }[] = [
       { to: "/admin/alerts", label: "Alerts", icon: BellRing },
       { to: "/admin/payments", label: "Payments", icon: ReceiptText },
       { to: "/admin/payouts", label: "Payouts", icon: Send },
+      { to: "/admin/pexx", label: "PEXX (sandbox)", icon: FlaskConical },
     ],
   },
   {
@@ -104,13 +106,7 @@ function Brand() {
   );
 }
 
-function SidebarNav({
-  onNavigate,
-  alerts,
-}: {
-  onNavigate?: () => void;
-  alerts?: AlertSummary;
-}) {
+function SidebarNav({ onNavigate, alerts }: { onNavigate?: () => void; alerts?: AlertSummary }) {
   const [search, setSearch] = useState("");
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const groups = ADMIN_NAV.map((group) => ({

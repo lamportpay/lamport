@@ -329,6 +329,176 @@ export type Database = {
         }
         Relationships: []
       }
+      payout_sender_profiles: {
+        Row: {
+          ciphertext: string
+          created_at: string
+          fields_present: string[]
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          ciphertext: string
+          created_at?: string
+          fields_present?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          ciphertext?: string
+          created_at?: string
+          fields_present?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      pexx_payout_events: {
+        Row: {
+          created_at: string
+          detail: Json
+          id: number
+          kind: string
+          payout_id: string
+        }
+        Insert: {
+          created_at?: string
+          detail?: Json
+          id?: number
+          kind: string
+          payout_id: string
+        }
+        Update: {
+          created_at?: string
+          detail?: Json
+          id?: number
+          kind?: string
+          payout_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pexx_payout_events_payout_id_fkey"
+            columns: ["payout_id"]
+            isOneToOne: false
+            referencedRelation: "pexx_payouts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pexx_payouts: {
+        Row: {
+          beneficiary_last4: string | null
+          beneficiary_name: string
+          completed_at: string | null
+          country: string
+          created_at: string
+          deduction_amount: string | null
+          deduction_currency: string
+          error_code: string | null
+          error_message: string | null
+          fee_currency: string | null
+          funding_status: string
+          id: string
+          last_synced_at: string | null
+          merchant_reference_id: string
+          mode: string
+          payout_amount: string
+          payout_currency: string
+          pexx_payout_id: string | null
+          pexx_status: string | null
+          rate: string | null
+          state: string
+          total_fee: string | null
+          updated_at: string
+          user_id: string
+          utr: string | null
+        }
+        Insert: {
+          beneficiary_last4?: string | null
+          beneficiary_name?: string
+          completed_at?: string | null
+          country: string
+          created_at?: string
+          deduction_amount?: string | null
+          deduction_currency: string
+          error_code?: string | null
+          error_message?: string | null
+          fee_currency?: string | null
+          funding_status: string
+          id: string
+          last_synced_at?: string | null
+          merchant_reference_id: string
+          mode?: string
+          payout_amount: string
+          payout_currency: string
+          pexx_payout_id?: string | null
+          pexx_status?: string | null
+          rate?: string | null
+          state: string
+          total_fee?: string | null
+          updated_at?: string
+          user_id: string
+          utr?: string | null
+        }
+        Update: {
+          beneficiary_last4?: string | null
+          beneficiary_name?: string
+          completed_at?: string | null
+          country?: string
+          created_at?: string
+          deduction_amount?: string | null
+          deduction_currency?: string
+          error_code?: string | null
+          error_message?: string | null
+          fee_currency?: string | null
+          funding_status?: string
+          id?: string
+          last_synced_at?: string | null
+          merchant_reference_id?: string
+          mode?: string
+          payout_amount?: string
+          payout_currency?: string
+          pexx_payout_id?: string | null
+          pexx_status?: string | null
+          rate?: string | null
+          state?: string
+          total_fee?: string | null
+          updated_at?: string
+          user_id?: string
+          utr?: string | null
+        }
+        Relationships: []
+      }
+      pexx_webhook_events: {
+        Row: {
+          event_id: string
+          event_type: string
+          last_error: string | null
+          merchant_reference_id: string | null
+          received_at: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          event_id: string
+          event_type: string
+          last_error?: string | null
+          merchant_reference_id?: string | null
+          received_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          event_id?: string
+          event_type?: string
+          last_error?: string | null
+          merchant_reference_id?: string | null
+          received_at?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       ops_alerts: {
         Row: {
           action: string | null

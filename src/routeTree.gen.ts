@@ -33,6 +33,7 @@ import { Route as WhitepaperRouteImport } from './routes/whitepaper'
 import { Route as WorkflowRouteImport } from './routes/workflow'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedHyperliquidTestRouteImport } from './routes/_authenticated/hyperliquid-test'
+import { Route as AuthenticatedPexxTestRouteImport } from './routes/_authenticated/pexx-test'
 import { Route as AuthenticatedRequestsRouteImport } from './routes/_authenticated/requests'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
 import { Route as ApiAskAiRouteImport } from './routes/api/ask-ai'
@@ -53,6 +54,7 @@ import { Route as AuthenticatedAdminDashboardRouteImport } from './routes/_authe
 import { Route as AuthenticatedAdminEarlyAccessRouteImport } from './routes/_authenticated/admin.early-access'
 import { Route as AuthenticatedAdminFeesRevenueRouteImport } from './routes/_authenticated/admin.fees-revenue'
 import { Route as AuthenticatedAdminPayoutsRouteImport } from './routes/_authenticated/admin.payouts'
+import { Route as AuthenticatedAdminPexxRouteImport } from './routes/_authenticated/admin.pexx'
 import { Route as AuthenticatedAdminReportsRouteImport } from './routes/_authenticated/admin.reports'
 import { Route as AuthenticatedAdminSettingsRouteImport } from './routes/_authenticated/admin.settings'
 import { Route as AuthenticatedAdminSystemStatusRouteImport } from './routes/_authenticated/admin.system-status'
@@ -62,6 +64,7 @@ import { Route as AuthenticatedAdminRolesRouteImport } from './routes/_authentic
 import { Route as AuthenticatedPaymentsIndexRouteImport } from './routes/_authenticated/payments.index'
 import { Route as AuthenticatedPaymentsIdRouteImport } from './routes/_authenticated/payments.$id'
 import { Route as ApiCronReconcilePaymentsRouteImport } from './routes/api/cron/reconcile-payments'
+import { Route as ApiCronReconcilePexxRouteImport } from './routes/api/cron/reconcile-pexx'
 import { Route as ApiHyperliquidAccountRouteImport } from './routes/api/hyperliquid/account'
 import { Route as ApiHyperliquidActivityRouteImport } from './routes/api/hyperliquid/activity'
 import { Route as ApiHyperliquidCandlesRouteImport } from './routes/api/hyperliquid/candles'
@@ -74,6 +77,12 @@ import { Route as ApiJupiterOrderRouteImport } from './routes/api/jupiter/order'
 import { Route as ApiJupiterQuoteRouteImport } from './routes/api/jupiter/quote'
 import { Route as ApiModeSwitchRequestRouteImport } from './routes/api/mode/switch-request'
 import { Route as ApiPaymentsIndexRouteImport } from './routes/api/payments/index'
+import { Route as ApiPexxCheckRouteImport } from './routes/api/pexx/check'
+import { Route as ApiPexxRateRouteImport } from './routes/api/pexx/rate'
+import { Route as ApiPexxSenderFieldsRouteImport } from './routes/api/pexx/sender-fields'
+import { Route as ApiPexxSenderProfileRouteImport } from './routes/api/pexx/sender-profile'
+import { Route as ApiPexxStatusRouteImport } from './routes/api/pexx/status'
+import { Route as ApiPublicPexxWebhookRouteImport } from './routes/api/public/pexx-webhook'
 import { Route as ApiPublicStablesWebhookRouteImport } from './routes/api/public/stables-webhook'
 import { Route as ApiQuoteEstimateRouteImport } from './routes/api/quote/estimate'
 import { Route as ApiSolanaHealthRouteImport } from './routes/api/solana/health'
@@ -93,6 +102,8 @@ import { Route as ApiPaymentsPaymentIdSettlementRouteImport } from './routes/api
 import { Route as ApiPaymentsPaymentIdTestPaymentRouteImport } from './routes/api/payments/$paymentId/test-payment'
 import { Route as ApiPaymentsPaymentIdTestPaymentTransactionRouteImport } from './routes/api/payments/$paymentId/test-payment-transaction'
 import { Route as ApiPaymentsPaymentIdTransferRouteImport } from './routes/api/payments/$paymentId/transfer'
+import { Route as ApiPexxPayoutsIndexRouteImport } from './routes/api/pexx/payouts/index'
+import { Route as ApiPexxPayoutsPayoutIdRouteImport } from './routes/api/pexx/payouts/$payoutId'
 import { Route as ApiPaymentsPaymentIdSwapsIndexRouteImport } from './routes/api/payments/$paymentId/swaps/index'
 import { Route as ApiPaymentsPaymentIdSwapsSwapIdConfirmRouteImport } from './routes/api/payments/$paymentId/swaps/$swapId/confirm'
 import { Route as ApiPaymentsPaymentIdSwapsSwapIdExecuteRouteImport } from './routes/api/payments/$paymentId/swaps/$swapId/execute'
@@ -217,6 +228,11 @@ const AuthenticatedHyperliquidTestRoute =
     path: '/hyperliquid-test',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedPexxTestRoute = AuthenticatedPexxTestRouteImport.update({
+  id: '/pexx-test',
+  path: '/pexx-test',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedRequestsRoute = AuthenticatedRequestsRouteImport.update({
   id: '/requests',
   path: '/requests',
@@ -324,6 +340,11 @@ const AuthenticatedAdminPayoutsRoute =
     path: '/payouts',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminPexxRoute = AuthenticatedAdminPexxRouteImport.update({
+  id: '/pexx',
+  path: '/pexx',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminReportsRoute =
   AuthenticatedAdminReportsRouteImport.update({
     id: '/reports',
@@ -375,6 +396,11 @@ const ApiCronReconcilePaymentsRoute =
     path: '/api/cron/reconcile-payments',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiCronReconcilePexxRoute = ApiCronReconcilePexxRouteImport.update({
+  id: '/api/cron/reconcile-pexx',
+  path: '/api/cron/reconcile-pexx',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiHyperliquidAccountRoute = ApiHyperliquidAccountRouteImport.update({
   id: '/api/hyperliquid/account',
   path: '/api/hyperliquid/account',
@@ -433,6 +459,36 @@ const ApiModeSwitchRequestRoute = ApiModeSwitchRequestRouteImport.update({
 const ApiPaymentsIndexRoute = ApiPaymentsIndexRouteImport.update({
   id: '/api/payments/',
   path: '/api/payments/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPexxCheckRoute = ApiPexxCheckRouteImport.update({
+  id: '/api/pexx/check',
+  path: '/api/pexx/check',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPexxRateRoute = ApiPexxRateRouteImport.update({
+  id: '/api/pexx/rate',
+  path: '/api/pexx/rate',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPexxSenderFieldsRoute = ApiPexxSenderFieldsRouteImport.update({
+  id: '/api/pexx/sender-fields',
+  path: '/api/pexx/sender-fields',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPexxSenderProfileRoute = ApiPexxSenderProfileRouteImport.update({
+  id: '/api/pexx/sender-profile',
+  path: '/api/pexx/sender-profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPexxStatusRoute = ApiPexxStatusRouteImport.update({
+  id: '/api/pexx/status',
+  path: '/api/pexx/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPexxWebhookRoute = ApiPublicPexxWebhookRouteImport.update({
+  id: '/api/public/pexx-webhook',
+  path: '/api/public/pexx-webhook',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicStablesWebhookRoute = ApiPublicStablesWebhookRouteImport.update({
@@ -542,6 +598,16 @@ const ApiPaymentsPaymentIdTransferRoute =
     path: '/api/payments/$paymentId/transfer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPexxPayoutsIndexRoute = ApiPexxPayoutsIndexRouteImport.update({
+  id: '/api/pexx/payouts/',
+  path: '/api/pexx/payouts/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPexxPayoutsPayoutIdRoute = ApiPexxPayoutsPayoutIdRouteImport.update({
+  id: '/api/pexx/payouts/$payoutId',
+  path: '/api/pexx/payouts/$payoutId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPaymentsPaymentIdSwapsIndexRoute =
   ApiPaymentsPaymentIdSwapsIndexRouteImport.update({
     id: '/api/payments/$paymentId/swaps/',
@@ -585,6 +651,7 @@ export interface FileRoutesByFullPath {
   '/workflow': typeof WorkflowRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/hyperliquid-test': typeof AuthenticatedHyperliquidTestRoute
+  '/pexx-test': typeof AuthenticatedPexxTestRoute
   '/requests': typeof AuthenticatedRequestsRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/ask-ai': typeof ApiAskAiRoute
@@ -604,6 +671,7 @@ export interface FileRoutesByFullPath {
   '/admin/early-access': typeof AuthenticatedAdminEarlyAccessRoute
   '/admin/fees-revenue': typeof AuthenticatedAdminFeesRevenueRoute
   '/admin/payouts': typeof AuthenticatedAdminPayoutsRoute
+  '/admin/pexx': typeof AuthenticatedAdminPexxRoute
   '/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/system-status': typeof AuthenticatedAdminSystemStatusRoute
@@ -612,6 +680,7 @@ export interface FileRoutesByFullPath {
   '/admin/roles': typeof AuthenticatedAdminRolesRoute
   '/payments/$id': typeof AuthenticatedPaymentsIdRoute
   '/api/cron/reconcile-payments': typeof ApiCronReconcilePaymentsRoute
+  '/api/cron/reconcile-pexx': typeof ApiCronReconcilePexxRoute
   '/api/hyperliquid/account': typeof ApiHyperliquidAccountRoute
   '/api/hyperliquid/activity': typeof ApiHyperliquidActivityRoute
   '/api/hyperliquid/candles': typeof ApiHyperliquidCandlesRoute
@@ -623,6 +692,12 @@ export interface FileRoutesByFullPath {
   '/api/jupiter/order': typeof ApiJupiterOrderRoute
   '/api/jupiter/quote': typeof ApiJupiterQuoteRoute
   '/api/mode/switch-request': typeof ApiModeSwitchRequestRoute
+  '/api/pexx/check': typeof ApiPexxCheckRoute
+  '/api/pexx/rate': typeof ApiPexxRateRoute
+  '/api/pexx/sender-fields': typeof ApiPexxSenderFieldsRoute
+  '/api/pexx/sender-profile': typeof ApiPexxSenderProfileRoute
+  '/api/pexx/status': typeof ApiPexxStatusRoute
+  '/api/public/pexx-webhook': typeof ApiPublicPexxWebhookRoute
   '/api/public/stables-webhook': typeof ApiPublicStablesWebhookRoute
   '/api/quote/estimate': typeof ApiQuoteEstimateRoute
   '/api/solana/health': typeof ApiSolanaHealthRoute
@@ -643,8 +718,10 @@ export interface FileRoutesByFullPath {
   '/api/payments/$paymentId/test-payment': typeof ApiPaymentsPaymentIdTestPaymentRoute
   '/api/payments/$paymentId/test-payment-transaction': typeof ApiPaymentsPaymentIdTestPaymentTransactionRoute
   '/api/payments/$paymentId/transfer': typeof ApiPaymentsPaymentIdTransferRoute
+  '/api/pexx/payouts/$payoutId': typeof ApiPexxPayoutsPayoutIdRoute
   '/admin/payments/': typeof AuthenticatedAdminPaymentsIndexRoute
   '/api/payments/$paymentId/': typeof ApiPaymentsPaymentIdIndexRoute
+  '/api/pexx/payouts/': typeof ApiPexxPayoutsIndexRoute
   '/api/payments/$paymentId/swaps/': typeof ApiPaymentsPaymentIdSwapsIndexRoute
   '/api/payments/$paymentId/swaps/$swapId/confirm': typeof ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute
   '/api/payments/$paymentId/swaps/$swapId/execute': typeof ApiPaymentsPaymentIdSwapsSwapIdExecuteRoute
@@ -672,6 +749,7 @@ export interface FileRoutesByTo {
   '/whitepaper': typeof WhitepaperRoute
   '/workflow': typeof WorkflowRoute
   '/hyperliquid-test': typeof AuthenticatedHyperliquidTestRoute
+  '/pexx-test': typeof AuthenticatedPexxTestRoute
   '/requests': typeof AuthenticatedRequestsRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/ask-ai': typeof ApiAskAiRoute
@@ -691,6 +769,7 @@ export interface FileRoutesByTo {
   '/admin/early-access': typeof AuthenticatedAdminEarlyAccessRoute
   '/admin/fees-revenue': typeof AuthenticatedAdminFeesRevenueRoute
   '/admin/payouts': typeof AuthenticatedAdminPayoutsRoute
+  '/admin/pexx': typeof AuthenticatedAdminPexxRoute
   '/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/admin/system-status': typeof AuthenticatedAdminSystemStatusRoute
@@ -699,6 +778,7 @@ export interface FileRoutesByTo {
   '/admin/roles': typeof AuthenticatedAdminRolesRoute
   '/payments/$id': typeof AuthenticatedPaymentsIdRoute
   '/api/cron/reconcile-payments': typeof ApiCronReconcilePaymentsRoute
+  '/api/cron/reconcile-pexx': typeof ApiCronReconcilePexxRoute
   '/api/hyperliquid/account': typeof ApiHyperliquidAccountRoute
   '/api/hyperliquid/activity': typeof ApiHyperliquidActivityRoute
   '/api/hyperliquid/candles': typeof ApiHyperliquidCandlesRoute
@@ -710,6 +790,12 @@ export interface FileRoutesByTo {
   '/api/jupiter/order': typeof ApiJupiterOrderRoute
   '/api/jupiter/quote': typeof ApiJupiterQuoteRoute
   '/api/mode/switch-request': typeof ApiModeSwitchRequestRoute
+  '/api/pexx/check': typeof ApiPexxCheckRoute
+  '/api/pexx/rate': typeof ApiPexxRateRoute
+  '/api/pexx/sender-fields': typeof ApiPexxSenderFieldsRoute
+  '/api/pexx/sender-profile': typeof ApiPexxSenderProfileRoute
+  '/api/pexx/status': typeof ApiPexxStatusRoute
+  '/api/public/pexx-webhook': typeof ApiPublicPexxWebhookRoute
   '/api/public/stables-webhook': typeof ApiPublicStablesWebhookRoute
   '/api/quote/estimate': typeof ApiQuoteEstimateRoute
   '/api/solana/health': typeof ApiSolanaHealthRoute
@@ -730,8 +816,10 @@ export interface FileRoutesByTo {
   '/api/payments/$paymentId/test-payment': typeof ApiPaymentsPaymentIdTestPaymentRoute
   '/api/payments/$paymentId/test-payment-transaction': typeof ApiPaymentsPaymentIdTestPaymentTransactionRoute
   '/api/payments/$paymentId/transfer': typeof ApiPaymentsPaymentIdTransferRoute
+  '/api/pexx/payouts/$payoutId': typeof ApiPexxPayoutsPayoutIdRoute
   '/admin/payments': typeof AuthenticatedAdminPaymentsIndexRoute
   '/api/payments/$paymentId': typeof ApiPaymentsPaymentIdIndexRoute
+  '/api/pexx/payouts': typeof ApiPexxPayoutsIndexRoute
   '/api/payments/$paymentId/swaps': typeof ApiPaymentsPaymentIdSwapsIndexRoute
   '/api/payments/$paymentId/swaps/$swapId/confirm': typeof ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute
   '/api/payments/$paymentId/swaps/$swapId/execute': typeof ApiPaymentsPaymentIdSwapsSwapIdExecuteRoute
@@ -762,6 +850,7 @@ export interface FileRoutesById {
   '/workflow': typeof WorkflowRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/hyperliquid-test': typeof AuthenticatedHyperliquidTestRoute
+  '/_authenticated/pexx-test': typeof AuthenticatedPexxTestRoute
   '/_authenticated/requests': typeof AuthenticatedRequestsRoute
   '/admin/login': typeof AdminLoginRoute
   '/api/ask-ai': typeof ApiAskAiRoute
@@ -781,6 +870,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/early-access': typeof AuthenticatedAdminEarlyAccessRoute
   '/_authenticated/admin/fees-revenue': typeof AuthenticatedAdminFeesRevenueRoute
   '/_authenticated/admin/payouts': typeof AuthenticatedAdminPayoutsRoute
+  '/_authenticated/admin/pexx': typeof AuthenticatedAdminPexxRoute
   '/_authenticated/admin/reports': typeof AuthenticatedAdminReportsRoute
   '/_authenticated/admin/settings': typeof AuthenticatedAdminSettingsRoute
   '/_authenticated/admin/system-status': typeof AuthenticatedAdminSystemStatusRoute
@@ -789,6 +879,7 @@ export interface FileRoutesById {
   '/_authenticated/admin_/roles': typeof AuthenticatedAdminRolesRoute
   '/_authenticated/payments/$id': typeof AuthenticatedPaymentsIdRoute
   '/api/cron/reconcile-payments': typeof ApiCronReconcilePaymentsRoute
+  '/api/cron/reconcile-pexx': typeof ApiCronReconcilePexxRoute
   '/api/hyperliquid/account': typeof ApiHyperliquidAccountRoute
   '/api/hyperliquid/activity': typeof ApiHyperliquidActivityRoute
   '/api/hyperliquid/candles': typeof ApiHyperliquidCandlesRoute
@@ -800,6 +891,12 @@ export interface FileRoutesById {
   '/api/jupiter/order': typeof ApiJupiterOrderRoute
   '/api/jupiter/quote': typeof ApiJupiterQuoteRoute
   '/api/mode/switch-request': typeof ApiModeSwitchRequestRoute
+  '/api/pexx/check': typeof ApiPexxCheckRoute
+  '/api/pexx/rate': typeof ApiPexxRateRoute
+  '/api/pexx/sender-fields': typeof ApiPexxSenderFieldsRoute
+  '/api/pexx/sender-profile': typeof ApiPexxSenderProfileRoute
+  '/api/pexx/status': typeof ApiPexxStatusRoute
+  '/api/public/pexx-webhook': typeof ApiPublicPexxWebhookRoute
   '/api/public/stables-webhook': typeof ApiPublicStablesWebhookRoute
   '/api/quote/estimate': typeof ApiQuoteEstimateRoute
   '/api/solana/health': typeof ApiSolanaHealthRoute
@@ -820,8 +917,10 @@ export interface FileRoutesById {
   '/api/payments/$paymentId/test-payment': typeof ApiPaymentsPaymentIdTestPaymentRoute
   '/api/payments/$paymentId/test-payment-transaction': typeof ApiPaymentsPaymentIdTestPaymentTransactionRoute
   '/api/payments/$paymentId/transfer': typeof ApiPaymentsPaymentIdTransferRoute
+  '/api/pexx/payouts/$payoutId': typeof ApiPexxPayoutsPayoutIdRoute
   '/_authenticated/admin/payments/': typeof AuthenticatedAdminPaymentsIndexRoute
   '/api/payments/$paymentId/': typeof ApiPaymentsPaymentIdIndexRoute
+  '/api/pexx/payouts/': typeof ApiPexxPayoutsIndexRoute
   '/api/payments/$paymentId/swaps/': typeof ApiPaymentsPaymentIdSwapsIndexRoute
   '/api/payments/$paymentId/swaps/$swapId/confirm': typeof ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute
   '/api/payments/$paymentId/swaps/$swapId/execute': typeof ApiPaymentsPaymentIdSwapsSwapIdExecuteRoute
@@ -852,6 +951,7 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/admin'
     | '/hyperliquid-test'
+    | '/pexx-test'
     | '/requests'
     | '/admin/login'
     | '/api/ask-ai'
@@ -871,6 +971,7 @@ export interface FileRouteTypes {
     | '/admin/early-access'
     | '/admin/fees-revenue'
     | '/admin/payouts'
+    | '/admin/pexx'
     | '/admin/reports'
     | '/admin/settings'
     | '/admin/system-status'
@@ -879,6 +980,7 @@ export interface FileRouteTypes {
     | '/admin/roles'
     | '/payments/$id'
     | '/api/cron/reconcile-payments'
+    | '/api/cron/reconcile-pexx'
     | '/api/hyperliquid/account'
     | '/api/hyperliquid/activity'
     | '/api/hyperliquid/candles'
@@ -890,6 +992,12 @@ export interface FileRouteTypes {
     | '/api/jupiter/order'
     | '/api/jupiter/quote'
     | '/api/mode/switch-request'
+    | '/api/pexx/check'
+    | '/api/pexx/rate'
+    | '/api/pexx/sender-fields'
+    | '/api/pexx/sender-profile'
+    | '/api/pexx/status'
+    | '/api/public/pexx-webhook'
     | '/api/public/stables-webhook'
     | '/api/quote/estimate'
     | '/api/solana/health'
@@ -910,8 +1018,10 @@ export interface FileRouteTypes {
     | '/api/payments/$paymentId/test-payment'
     | '/api/payments/$paymentId/test-payment-transaction'
     | '/api/payments/$paymentId/transfer'
+    | '/api/pexx/payouts/$payoutId'
     | '/admin/payments/'
     | '/api/payments/$paymentId/'
+    | '/api/pexx/payouts/'
     | '/api/payments/$paymentId/swaps/'
     | '/api/payments/$paymentId/swaps/$swapId/confirm'
     | '/api/payments/$paymentId/swaps/$swapId/execute'
@@ -939,6 +1049,7 @@ export interface FileRouteTypes {
     | '/whitepaper'
     | '/workflow'
     | '/hyperliquid-test'
+    | '/pexx-test'
     | '/requests'
     | '/admin/login'
     | '/api/ask-ai'
@@ -958,6 +1069,7 @@ export interface FileRouteTypes {
     | '/admin/early-access'
     | '/admin/fees-revenue'
     | '/admin/payouts'
+    | '/admin/pexx'
     | '/admin/reports'
     | '/admin/settings'
     | '/admin/system-status'
@@ -966,6 +1078,7 @@ export interface FileRouteTypes {
     | '/admin/roles'
     | '/payments/$id'
     | '/api/cron/reconcile-payments'
+    | '/api/cron/reconcile-pexx'
     | '/api/hyperliquid/account'
     | '/api/hyperliquid/activity'
     | '/api/hyperliquid/candles'
@@ -977,6 +1090,12 @@ export interface FileRouteTypes {
     | '/api/jupiter/order'
     | '/api/jupiter/quote'
     | '/api/mode/switch-request'
+    | '/api/pexx/check'
+    | '/api/pexx/rate'
+    | '/api/pexx/sender-fields'
+    | '/api/pexx/sender-profile'
+    | '/api/pexx/status'
+    | '/api/public/pexx-webhook'
     | '/api/public/stables-webhook'
     | '/api/quote/estimate'
     | '/api/solana/health'
@@ -997,8 +1116,10 @@ export interface FileRouteTypes {
     | '/api/payments/$paymentId/test-payment'
     | '/api/payments/$paymentId/test-payment-transaction'
     | '/api/payments/$paymentId/transfer'
+    | '/api/pexx/payouts/$payoutId'
     | '/admin/payments'
     | '/api/payments/$paymentId'
+    | '/api/pexx/payouts'
     | '/api/payments/$paymentId/swaps'
     | '/api/payments/$paymentId/swaps/$swapId/confirm'
     | '/api/payments/$paymentId/swaps/$swapId/execute'
@@ -1028,6 +1149,7 @@ export interface FileRouteTypes {
     | '/workflow'
     | '/_authenticated/admin'
     | '/_authenticated/hyperliquid-test'
+    | '/_authenticated/pexx-test'
     | '/_authenticated/requests'
     | '/admin/login'
     | '/api/ask-ai'
@@ -1047,6 +1169,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/early-access'
     | '/_authenticated/admin/fees-revenue'
     | '/_authenticated/admin/payouts'
+    | '/_authenticated/admin/pexx'
     | '/_authenticated/admin/reports'
     | '/_authenticated/admin/settings'
     | '/_authenticated/admin/system-status'
@@ -1055,6 +1178,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin_/roles'
     | '/_authenticated/payments/$id'
     | '/api/cron/reconcile-payments'
+    | '/api/cron/reconcile-pexx'
     | '/api/hyperliquid/account'
     | '/api/hyperliquid/activity'
     | '/api/hyperliquid/candles'
@@ -1066,6 +1190,12 @@ export interface FileRouteTypes {
     | '/api/jupiter/order'
     | '/api/jupiter/quote'
     | '/api/mode/switch-request'
+    | '/api/pexx/check'
+    | '/api/pexx/rate'
+    | '/api/pexx/sender-fields'
+    | '/api/pexx/sender-profile'
+    | '/api/pexx/status'
+    | '/api/public/pexx-webhook'
     | '/api/public/stables-webhook'
     | '/api/quote/estimate'
     | '/api/solana/health'
@@ -1086,8 +1216,10 @@ export interface FileRouteTypes {
     | '/api/payments/$paymentId/test-payment'
     | '/api/payments/$paymentId/test-payment-transaction'
     | '/api/payments/$paymentId/transfer'
+    | '/api/pexx/payouts/$payoutId'
     | '/_authenticated/admin/payments/'
     | '/api/payments/$paymentId/'
+    | '/api/pexx/payouts/'
     | '/api/payments/$paymentId/swaps/'
     | '/api/payments/$paymentId/swaps/$swapId/confirm'
     | '/api/payments/$paymentId/swaps/$swapId/execute'
@@ -1128,6 +1260,7 @@ export interface RootRouteChildren {
   BlogIndexRoute: typeof BlogIndexRoute
   NewsIndexRoute: typeof NewsIndexRoute
   ApiCronReconcilePaymentsRoute: typeof ApiCronReconcilePaymentsRoute
+  ApiCronReconcilePexxRoute: typeof ApiCronReconcilePexxRoute
   ApiHyperliquidAccountRoute: typeof ApiHyperliquidAccountRoute
   ApiHyperliquidActivityRoute: typeof ApiHyperliquidActivityRoute
   ApiHyperliquidCandlesRoute: typeof ApiHyperliquidCandlesRoute
@@ -1139,6 +1272,12 @@ export interface RootRouteChildren {
   ApiJupiterOrderRoute: typeof ApiJupiterOrderRoute
   ApiJupiterQuoteRoute: typeof ApiJupiterQuoteRoute
   ApiModeSwitchRequestRoute: typeof ApiModeSwitchRequestRoute
+  ApiPexxCheckRoute: typeof ApiPexxCheckRoute
+  ApiPexxRateRoute: typeof ApiPexxRateRoute
+  ApiPexxSenderFieldsRoute: typeof ApiPexxSenderFieldsRoute
+  ApiPexxSenderProfileRoute: typeof ApiPexxSenderProfileRoute
+  ApiPexxStatusRoute: typeof ApiPexxStatusRoute
+  ApiPublicPexxWebhookRoute: typeof ApiPublicPexxWebhookRoute
   ApiPublicStablesWebhookRoute: typeof ApiPublicStablesWebhookRoute
   ApiQuoteEstimateRoute: typeof ApiQuoteEstimateRoute
   ApiSolanaHealthRoute: typeof ApiSolanaHealthRoute
@@ -1155,7 +1294,9 @@ export interface RootRouteChildren {
   ApiPaymentsPaymentIdTestPaymentRoute: typeof ApiPaymentsPaymentIdTestPaymentRoute
   ApiPaymentsPaymentIdTestPaymentTransactionRoute: typeof ApiPaymentsPaymentIdTestPaymentTransactionRoute
   ApiPaymentsPaymentIdTransferRoute: typeof ApiPaymentsPaymentIdTransferRoute
+  ApiPexxPayoutsPayoutIdRoute: typeof ApiPexxPayoutsPayoutIdRoute
   ApiPaymentsPaymentIdIndexRoute: typeof ApiPaymentsPaymentIdIndexRoute
+  ApiPexxPayoutsIndexRoute: typeof ApiPexxPayoutsIndexRoute
   ApiPaymentsPaymentIdSwapsIndexRoute: typeof ApiPaymentsPaymentIdSwapsIndexRoute
   ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute: typeof ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute
   ApiPaymentsPaymentIdSwapsSwapIdExecuteRoute: typeof ApiPaymentsPaymentIdSwapsSwapIdExecuteRoute
@@ -1331,6 +1472,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHyperliquidTestRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pexx-test': {
+      id: '/_authenticated/pexx-test'
+      path: '/pexx-test'
+      fullPath: '/pexx-test'
+      preLoaderRoute: typeof AuthenticatedPexxTestRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/requests': {
       id: '/_authenticated/requests'
       path: '/requests'
@@ -1471,6 +1619,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminPayoutsRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/pexx': {
+      id: '/_authenticated/admin/pexx'
+      path: '/pexx'
+      fullPath: '/admin/pexx'
+      preLoaderRoute: typeof AuthenticatedAdminPexxRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/reports': {
       id: '/_authenticated/admin/reports'
       path: '/reports'
@@ -1532,6 +1687,13 @@ declare module '@tanstack/react-router' {
       path: '/api/cron/reconcile-payments'
       fullPath: '/api/cron/reconcile-payments'
       preLoaderRoute: typeof ApiCronReconcilePaymentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/cron/reconcile-pexx': {
+      id: '/api/cron/reconcile-pexx'
+      path: '/api/cron/reconcile-pexx'
+      fullPath: '/api/cron/reconcile-pexx'
+      preLoaderRoute: typeof ApiCronReconcilePexxRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/hyperliquid/account': {
@@ -1616,6 +1778,48 @@ declare module '@tanstack/react-router' {
       path: '/api/payments'
       fullPath: '/api/payments/'
       preLoaderRoute: typeof ApiPaymentsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pexx/check': {
+      id: '/api/pexx/check'
+      path: '/api/pexx/check'
+      fullPath: '/api/pexx/check'
+      preLoaderRoute: typeof ApiPexxCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pexx/rate': {
+      id: '/api/pexx/rate'
+      path: '/api/pexx/rate'
+      fullPath: '/api/pexx/rate'
+      preLoaderRoute: typeof ApiPexxRateRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pexx/sender-fields': {
+      id: '/api/pexx/sender-fields'
+      path: '/api/pexx/sender-fields'
+      fullPath: '/api/pexx/sender-fields'
+      preLoaderRoute: typeof ApiPexxSenderFieldsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pexx/sender-profile': {
+      id: '/api/pexx/sender-profile'
+      path: '/api/pexx/sender-profile'
+      fullPath: '/api/pexx/sender-profile'
+      preLoaderRoute: typeof ApiPexxSenderProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pexx/status': {
+      id: '/api/pexx/status'
+      path: '/api/pexx/status'
+      fullPath: '/api/pexx/status'
+      preLoaderRoute: typeof ApiPexxStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/pexx-webhook': {
+      id: '/api/public/pexx-webhook'
+      path: '/api/public/pexx-webhook'
+      fullPath: '/api/public/pexx-webhook'
+      preLoaderRoute: typeof ApiPublicPexxWebhookRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/stables-webhook': {
@@ -1751,6 +1955,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPaymentsPaymentIdTransferRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/pexx/payouts/': {
+      id: '/api/pexx/payouts/'
+      path: '/api/pexx/payouts'
+      fullPath: '/api/pexx/payouts/'
+      preLoaderRoute: typeof ApiPexxPayoutsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/pexx/payouts/$payoutId': {
+      id: '/api/pexx/payouts/$payoutId'
+      path: '/api/pexx/payouts/$payoutId'
+      fullPath: '/api/pexx/payouts/$payoutId'
+      preLoaderRoute: typeof ApiPexxPayoutsPayoutIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/payments/$paymentId/swaps/': {
       id: '/api/payments/$paymentId/swaps/'
       path: '/api/payments/$paymentId/swaps'
@@ -1783,6 +2001,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminEarlyAccessRoute: typeof AuthenticatedAdminEarlyAccessRoute
   AuthenticatedAdminFeesRevenueRoute: typeof AuthenticatedAdminFeesRevenueRoute
   AuthenticatedAdminPayoutsRoute: typeof AuthenticatedAdminPayoutsRoute
+  AuthenticatedAdminPexxRoute: typeof AuthenticatedAdminPexxRoute
   AuthenticatedAdminReportsRoute: typeof AuthenticatedAdminReportsRoute
   AuthenticatedAdminSettingsRoute: typeof AuthenticatedAdminSettingsRoute
   AuthenticatedAdminSystemStatusRoute: typeof AuthenticatedAdminSystemStatusRoute
@@ -1801,6 +2020,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminEarlyAccessRoute: AuthenticatedAdminEarlyAccessRoute,
   AuthenticatedAdminFeesRevenueRoute: AuthenticatedAdminFeesRevenueRoute,
   AuthenticatedAdminPayoutsRoute: AuthenticatedAdminPayoutsRoute,
+  AuthenticatedAdminPexxRoute: AuthenticatedAdminPexxRoute,
   AuthenticatedAdminReportsRoute: AuthenticatedAdminReportsRoute,
   AuthenticatedAdminSettingsRoute: AuthenticatedAdminSettingsRoute,
   AuthenticatedAdminSystemStatusRoute: AuthenticatedAdminSystemStatusRoute,
@@ -1818,6 +2038,7 @@ const AuthenticatedAdminRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedHyperliquidTestRoute: typeof AuthenticatedHyperliquidTestRoute
+  AuthenticatedPexxTestRoute: typeof AuthenticatedPexxTestRoute
   AuthenticatedRequestsRoute: typeof AuthenticatedRequestsRoute
   AuthenticatedAdminRolesRoute: typeof AuthenticatedAdminRolesRoute
   AuthenticatedPaymentsIdRoute: typeof AuthenticatedPaymentsIdRoute
@@ -1828,6 +2049,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedHyperliquidTestRoute: AuthenticatedHyperliquidTestRoute,
+  AuthenticatedPexxTestRoute: AuthenticatedPexxTestRoute,
   AuthenticatedRequestsRoute: AuthenticatedRequestsRoute,
   AuthenticatedAdminRolesRoute: AuthenticatedAdminRolesRoute,
   AuthenticatedPaymentsIdRoute: AuthenticatedPaymentsIdRoute,
@@ -1873,6 +2095,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogIndexRoute: BlogIndexRoute,
   NewsIndexRoute: NewsIndexRoute,
   ApiCronReconcilePaymentsRoute: ApiCronReconcilePaymentsRoute,
+  ApiCronReconcilePexxRoute: ApiCronReconcilePexxRoute,
   ApiHyperliquidAccountRoute: ApiHyperliquidAccountRoute,
   ApiHyperliquidActivityRoute: ApiHyperliquidActivityRoute,
   ApiHyperliquidCandlesRoute: ApiHyperliquidCandlesRoute,
@@ -1884,6 +2107,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiJupiterOrderRoute: ApiJupiterOrderRoute,
   ApiJupiterQuoteRoute: ApiJupiterQuoteRoute,
   ApiModeSwitchRequestRoute: ApiModeSwitchRequestRoute,
+  ApiPexxCheckRoute: ApiPexxCheckRoute,
+  ApiPexxRateRoute: ApiPexxRateRoute,
+  ApiPexxSenderFieldsRoute: ApiPexxSenderFieldsRoute,
+  ApiPexxSenderProfileRoute: ApiPexxSenderProfileRoute,
+  ApiPexxStatusRoute: ApiPexxStatusRoute,
+  ApiPublicPexxWebhookRoute: ApiPublicPexxWebhookRoute,
   ApiPublicStablesWebhookRoute: ApiPublicStablesWebhookRoute,
   ApiQuoteEstimateRoute: ApiQuoteEstimateRoute,
   ApiSolanaHealthRoute: ApiSolanaHealthRoute,
@@ -1903,7 +2132,9 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPaymentsPaymentIdTestPaymentTransactionRoute:
     ApiPaymentsPaymentIdTestPaymentTransactionRoute,
   ApiPaymentsPaymentIdTransferRoute: ApiPaymentsPaymentIdTransferRoute,
+  ApiPexxPayoutsPayoutIdRoute: ApiPexxPayoutsPayoutIdRoute,
   ApiPaymentsPaymentIdIndexRoute: ApiPaymentsPaymentIdIndexRoute,
+  ApiPexxPayoutsIndexRoute: ApiPexxPayoutsIndexRoute,
   ApiPaymentsPaymentIdSwapsIndexRoute: ApiPaymentsPaymentIdSwapsIndexRoute,
   ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute:
     ApiPaymentsPaymentIdSwapsSwapIdConfirmRoute,
