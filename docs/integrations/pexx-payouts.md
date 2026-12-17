@@ -49,8 +49,16 @@ reaches that balance is still to be decided by the owner. Until then:
 
 ## Setup on a Preview deployment (Ghazanfar)
 
-All values go in Vercel → Settings → Environment Variables with **Preview only** ticked. Nothing
-on Production changes. Keys are never shared in chat or committed.
+All values go in Vercel → Settings → Environment Variables with **Preview only** ticked (scoped
+to the `vercel-preview-migration` branch is safest). Nothing on Production changes. Keys are never
+shared in chat or committed.
+
+**Where the test link comes from.** `vercel.json` turns Git deployments off for every branch
+except `vercel-preview-migration`, so this feature branch gets no Vercel build of its own. The
+test link is the `vercel-preview-migration` preview once this PR is merged into it; PEXX stays
+off there until `PEXX_ENABLED=1` is set. To test before merging instead, either add this branch
+to `git.deploymentEnabled` in `vercel.json` on the PR, or run a manual preview deploy of the
+branch with the Vercel CLI. Neither touches `main` or Production.
 
 1. **Database (needs owner approval first).** TEST and LIVE share the Supabase project
    `gdksfksypkcfiohozzsx`, so the migration was not applied. After approval, apply
