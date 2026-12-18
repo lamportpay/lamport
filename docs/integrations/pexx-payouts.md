@@ -64,14 +64,15 @@ branch with the Vercel CLI. Neither touches `main` or Production.
    `gdksfksypkcfiohozzsx`, so the migration was not applied. After approval, apply
    `supabase/migrations/20261217100000_pexx_payouts.sql` to that project. It only adds four new
    tables (service-role writes, admin reads) and changes nothing existing.
-2. **RSA key pair.** Generate one, give PEXX the public key (their sandbox whitelists it), keep
-   the private key:
+2. **RSA key pair (on Ghazanfar's own machine; the private key never leaves it).** These are the
+   commands from PEXX's auth docs. Only `merchant_public_key.pem` goes to PEXX:
    ```
-   openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out pexx_private.pem
-   openssl rsa -in pexx_private.pem -pubout -out pexx_public.pem
-   openssl pkcs8 -topk8 -nocrypt -in pexx_private.pem -outform DER | base64 -w0
+   openssl genrsa -out merchant_private_key.pem 2048
+   openssl pkcs8 -topk8 -inform PEM -outform PEM -in merchant_private_key.pem -out merchant_private_key_pkcs8.pem -nocrypt
+   openssl rsa -in merchant_private_key.pem -pubout -out merchant_public_key.pem
+   grep -v '^-----' merchant_private_key_pkcs8.pem | tr -d '\r\n' > merchant_private_key.txt
    ```
-   The last line is the value for `PEXX_PRIVATE_KEY` (one line, no PEM header).
+   The one line in `merchant_private_key.txt` (starts `MIIE`) is the value for `PEXX_PRIVATE_KEY`.
 3. **Environment variables (Preview):**
    | Name                            | Value                                                                           |
    | ------------------------------- | ------------------------------------------------------------------------------- |
@@ -85,7 +86,8 @@ branch with the Vercel CLI. Neither touches `main` or Production.
    | `PEXX_PAYOUT_CURRENCIES`        | optional, e.g. `PKR,INR`; default is all eight                                  |
    | `PEXX_DEDUCTION_CURRENCY`       | optional, `USDC` by default                                                     |
 4. **Webhook in the PEXX sandbox dashboard:** URL
-   `https://<preview-domain>/api/public/pexx-webhook`, event `payout.updated`. A Preview behind
+   `https://lamport-git-vercel-preview-migration-lamportpay-7634.vercel.app/api/public/pexx-webhook`
+   (the stable branch address of the test deployment), event `payout.updated`. A Preview behind
    Vercel login answers 401 to PEXX; use a Protection Bypass or rely on the status check and the
    reconcile route below (the page's "Check status" reads PEXX directly).
 5. **Redeploy the Preview**, sign in, open `/pexx-test`:
