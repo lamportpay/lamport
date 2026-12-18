@@ -117,6 +117,10 @@ export const USER_LIMITS = {
   hyperliquidRead: { bucket: "hyperliquid-read", perMinute: 30 },
   /** Hyperliquid TESTNET signed actions relayed (approve, order, cancel). */
   hyperliquidAction: { bucket: "hyperliquid-action", perMinute: 20 },
+  /** PEXX sandbox panel reads (status, rate, saved sender details, payouts). */
+  pexxRead: { bucket: "pexx-read", perMinute: 30 },
+  /** PEXX sandbox actions (save sender details, start a payout, connection check). */
+  pexxAction: { bucket: "pexx-action", perMinute: 10 },
 } as const;
 
 export type UserLimit = { bucket: string; perMinute: number };
