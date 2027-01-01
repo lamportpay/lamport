@@ -20,4 +20,8 @@ describe("public company facts", () => {
     expect(organization?.founder).toEqual({ "@id": "https://lamportpay.com/#zoaib-ali" });
     expect(organization).not.toHaveProperty("tickerSymbol");
   });
+  it("gives search engines a crawlable logo for the organization", () => {
+    const organization = companyGraph()["@graph"].find((node) => node["@type"] === "Organization");
+    expect(organization?.logo).toBe("https://lamportpay.com/favicon.png");
+  });
 });
