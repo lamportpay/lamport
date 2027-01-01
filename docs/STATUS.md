@@ -287,6 +287,13 @@ early-access waiver decision, lawyer review of `/terms` and `/privacy`, Stables'
 country list, status webhooks and `actual_payout` in production, when the fraud check applies).
 The DNS move of `lamportpay.com` stays optional and needs the owner's approval.
 
+### Google search details, 1 January 2027
+
+- The Organization structured data (`src/lib/company-profile.ts`) now gives Google a logo
+  (`/favicon.png`, 512 x 512) and the alternate name "Lamport Pay". Google had no logo to show.
+- `lamportpay.com` still serves Lovable, so this reaches the public site only once it is published
+  there. Adding `Lamport Pay Ltd` as a further alternate name waits on the owner's confirmation.
+
 ## 4. What is built (and where the code is)
 
 | Area | What it does | Code |
