@@ -105,7 +105,7 @@ function CookiesPage() {
             hosted page, which applies its own cookie policy. Your wallet extension (for example
             Phantom or Solflare) also manages its own storage.
           </p>
-          <p className="mt-3 text-muted-foreground">If you accept optional analytics, Google receives basic public-page visit information and processes it under its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline">privacy policy</a>. Advertising storage, Google signals and advertising personalisation are disabled. We do not track signed-in payment or admin pages.</p>
+          <p className="mt-3 text-muted-foreground">If you accept optional analytics, Google receives basic public-page visit information (the page, the site or campaign that brought you to us, and whether you joined early access, never your name, email or wallet) and processes it under its <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-primary underline">privacy policy</a>. Advertising storage, Google signals and advertising personalisation are disabled. We do not track signed-in payment or admin pages.</p>
         </div>
 
         <div>

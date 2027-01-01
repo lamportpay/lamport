@@ -1,10 +1,18 @@
 import { useEffect } from "react";
 import { useRouterState } from "@tanstack/react-router";
-import { ANALYTICS_ID, COOKIE_KEY, COOKIE_CHANGE_EVENT, readCookieChoice, analyticsPath } from "@/lib/analytics-consent";
+import { ANALYTICS_ID, COOKIE_KEY, COOKIE_CHANGE_EVENT, readCookieChoice, analyticsPath, analyticsReferrer, campaignQuery } from "@/lib/analytics-consent";
 
 type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void };
 
-/** Only public page paths; never send search params, identities, forms or app activity. */
+// The referring site and campaign tags belong to the landing page only: later page views in the
+// same visit are internal navigation, so they are sent without them.
+let landingSent = false;
+
+/**
+ * Only public page paths; never send identities, forms or app activity. The landing page view
+ * also carries the referring site's origin and the utm_source / utm_medium / utm_campaign tags
+ * (owner decision 1 Jan 2027), so visits can be attributed to posts and campaigns.
+ */
 export function GoogleAnalytics() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   useEffect(() => {
@@ -43,7 +51,7 @@ export function GoogleAnalytics() {
         win.gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
         win.gtag("set", "developer_id.dZjgwMW", true);
         win.gtag("js", new Date());
-        win.gtag("config", ANALYTICS_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, ignore_referrer: true, page_location: `${window.location.origin}${path}`, page_referrer: "", page_title: "LamportPay" });
+        win.gtag("config", ANALYTICS_ID, { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, page_title: "LamportPay" });
         const script = document.createElement("script");
         script.id = "lamportpay-google-analytics";
         script.async = true;
@@ -52,8 +60,12 @@ export function GoogleAnalytics() {
       }
       win.gtag("consent", "update", { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
       if (!sent) {
-        win.gtag("event", "page_view", { page_path: path, page_location: `${window.location.origin}${path}`, page_referrer: "", page_title: "LamportPay" });
+        const landing = !landingSent;
+        const query = landing ? campaignQuery(window.location.search ?? "") : "";
+        const referrer = landing ? analyticsReferrer(document.referrer ?? "", window.location.hostname) : "";
+        win.gtag("event", "page_view", { page_path: path, page_location: `${window.location.origin}${path}${query}`, page_referrer: referrer, page_title: "LamportPay" });
         sent = true;
+        landingSent = true;
       }
     };
     apply();

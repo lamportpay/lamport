@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { requestWalletConnect, useAppWallet } from "@/lib/wallet-state";
 import { useLaunchStage } from "@/lib/launch-stage";
+import { trackAnalyticsEvent } from "@/lib/analytics-consent";
 import markUrl from "@/assets/lamportpay-mark.png";
 
 const KEY = "lp-launch-popup-seen-v1";
@@ -36,7 +37,11 @@ function PreLaunchPopup() {
       const r = await fetch("/api/early-access", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...form, wallet: wallet.publicKey }) });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) setErr(j.error || "Could not save. Please try again.");
-      else setStep("done");
+      else {
+        setStep("done");
+        // Counts the sign-up only; no name, email or wallet is sent (and nothing without consent).
+        trackAnalyticsEvent("early_access_signup");
+      }
     } catch {
       setErr("Network error. Please try again.");
     } finally {
