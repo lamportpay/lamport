@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { ANALYTICS_ID, COOKIE_KEY, analyticsPath, readCookieChoice } from "../src/lib/analytics-consent";
+import { ANALYTICS_ID, COOKIE_KEY, analyticsPath, analyticsReferrer, campaignQuery, readCookieChoice, trackAnalyticsEvent } from "../src/lib/analytics-consent";
 import { GoogleAnalytics } from "../src/components/site/GoogleAnalytics";
 
 // GoogleAnalytics is driven without a DOM: its effect runs at once and the page path is set here.
@@ -92,5 +92,59 @@ describe("Google Analytics loads strictly after consent (30 Oct 2026)", () => {
     // Repository-relative paths with "/" on every OS (Windows reports "\"), so the check is the same everywhere.
     const repoPaths = loaders.map((path) => relative(process.cwd(), path).split(sep).join("/"));
     expect(repoPaths).toEqual(["src/components/site/GoogleAnalytics.tsx"]);
+  });
+});
+
+describe("visitor source and sign-up tracking (owner decision 1 Jan 2027)", () => {
+  it("keeps only the referring site's origin, never its path or query", () => {
+    expect(analyticsReferrer("https://www.linkedin.com/feed/update/123?trk=abc", "lamportpay.com")).toBe("https://www.linkedin.com");
+    expect(analyticsReferrer("https://t.co/xyz", "lamportpay.com")).toBe("https://t.co");
+  });
+  it("treats our own site, no referrer and odd schemes as no referrer", () => {
+    expect(analyticsReferrer("https://lamportpay.com/about", "lamportpay.com")).toBe("");
+    expect(analyticsReferrer("https://www.lamportpay.com/", "www.lamportpay.com")).toBe("");
+    expect(analyticsReferrer("", "lamportpay.com")).toBe("");
+    expect(analyticsReferrer("android-app://com.example", "lamportpay.com")).toBe("");
+    expect(analyticsReferrer("not a url", "lamportpay.com")).toBe("");
+  });
+  it("keeps only short utm_source, utm_medium and utm_campaign labels", () => {
+    expect(campaignQuery("?utm_source=linkedin&utm_medium=social&utm_campaign=jan-2027&email=a%40b.com&gclid=1")).toBe(
+      "?utm_source=linkedin&utm_medium=social&utm_campaign=jan-2027",
+    );
+    expect(campaignQuery("?utm_source=someone%40mail.com")).toBe("");
+    expect(campaignQuery("")).toBe("");
+  });
+  it("sends the landing page's referrer origin and campaign tags with the page view", () => {
+    vi.stubGlobal("window", {
+      localStorage: { getItem: (key: string) => (key === COOKIE_KEY ? JSON.stringify({ choice: "all", version: 2, at: new Date().toISOString() }) : null) },
+      location: { origin: "https://lamportpay.example", hostname: "lamportpay.example", search: "?utm_source=x&utm_medium=social&name=Ann" },
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+    });
+    vi.stubGlobal("document", { cookie: "", referrer: "https://x.com/LamportPay/status/1", createElement: () => ({}), head: { appendChild: () => undefined } });
+    route.pathname = "/";
+    GoogleAnalytics();
+    const win = window as unknown as FakeWindow;
+    const calls = (win.dataLayer ?? []).map((args) => Array.from(args));
+    const pageViews = calls.filter((c) => c[0] === "event" && c[1] === "page_view");
+    expect(pageViews.length).toBeGreaterThan(0);
+    for (const call of pageViews) {
+      const params = call[2] as Record<string, string>;
+      expect(params.page_location).not.toContain("name=");
+      expect(["", "https://x.com"]).toContain(params.page_referrer);
+    }
+  });
+  it("sends the sign-up event only with consent and loaded analytics, with no parameters", () => {
+    const gtag = vi.fn();
+    const consent = (choice: string) => JSON.stringify({ choice, version: 2, at: new Date().toISOString() });
+    vi.stubGlobal("window", { gtag, localStorage: { getItem: () => consent("essential") } });
+    trackAnalyticsEvent("early_access_signup");
+    expect(gtag).not.toHaveBeenCalled();
+    vi.stubGlobal("window", { gtag, localStorage: { getItem: () => consent("all") } });
+    trackAnalyticsEvent("early_access_signup");
+    expect(gtag).toHaveBeenCalledWith("event", "early_access_signup");
+    expect(gtag.mock.calls[0]).toHaveLength(2);
+    vi.stubGlobal("window", { localStorage: { getItem: () => consent("all") } });
+    expect(() => trackAnalyticsEvent("early_access_signup")).not.toThrow();
   });
 });

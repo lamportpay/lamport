@@ -287,6 +287,16 @@ early-access waiver decision, lawyer review of `/terms` and `/privacy`, Stables'
 country list, status webhooks and `actual_payout` in production, when the fraud check applies).
 The DNS move of `lamportpay.com` stays optional and needs the owner's approval.
 
+### Google Analytics tracking, 1 January 2027
+
+- Owner decision (1 Jan 2027): the landing page view now carries the referring site's origin
+  and the utm_source / utm_medium / utm_campaign tags, still only after the visitor accepts
+  analytics. Later page views in the same visit carry neither.
+- A successful early-access sign-up sends one `early_access_signup` event with no parameters
+  (no name, email or wallet), only with consent. Mark it as a key event in GA4 once live.
+- The cookie policy now says this. `GTM-M8XDHCH4` (an empty Tag Manager container) is loaded by
+  the Lovable copy of the site only, not by this branch; it can be removed there.
+
 ## 4. What is built (and where the code is)
 
 | Area | What it does | Code |
